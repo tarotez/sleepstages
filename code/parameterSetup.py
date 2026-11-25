@@ -295,6 +295,14 @@ class ParameterSetup(object):
         else:
             self.standardization_early_trigger = [10, 20, 30, 40, 50, 100, 150, 200, 300, 400]
 
+        # 'original' (default) keeps the running mean / std of statistics_processing.standardizer.
+        # 'valid' uses valid_standardizer.ValidStandardizer, which leaves flat (no-signal) epochs and
+        # noise bursts out of the basis. See valid_standardizer.py.
+        if 'standardization_method' in d:
+            self.standardization_method = d['standardization_method']
+        else:
+            self.standardization_method = 'original'
+
 
     def stageID2stageLabel(self, stageID):
         for key in self.stageLabel2stageID.keys():

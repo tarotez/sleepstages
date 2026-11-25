@@ -3,6 +3,7 @@ import numpy as np
 from collections import deque
 from datetime import datetime, time, timedelta
 from statistics_processing import standardizer, standardize
+from valid_standardizer import make_standardizer
 from connect_laser_device import connect_laser_device
 from parameterSetup import ParameterSetup
 from stagePredictor import StagePredictor
@@ -152,8 +153,8 @@ class ClassifierClient:
         self.predFileWithTimeStamps = open(self.params.predDir + '/' + self.predFileID + '_pred_with_timestamps.txt', 'w')
 
         self.max_storage_for_standardization = self.samplePointNum * self.params.standardization_max_storage_window_num
-        self.standardizer_eeg = standardizer(self.params, self.max_storage_for_standardization)
-        self.standardizer_ch2 = standardizer(self.params, self.max_storage_for_standardization)
+        self.standardizer_eeg = make_standardizer(self.params, self.max_storage_for_standardization)
+        self.standardizer_ch2 = make_standardizer(self.params, self.max_storage_for_standardization)
 
     def setStagePredictor(self, classifierID, extractorType):
         paramFileName = 'params.' + str(classifierID) + '.json'

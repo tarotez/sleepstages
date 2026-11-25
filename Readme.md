@@ -179,6 +179,16 @@ In summary, the pipeline is as follows:
 2. Choose a good trained model and copy params.CLASSIFIER_ID.json and weights.CLASSIFIER_ID.pkl to to data/finalclassifier
 3. Run either offline.py, online.py or app.py
 
+## Standardization when a recording starts with a flat or noisy segment
+
+During real-time prediction the EEG is standardized with a running mean / std of recent epochs. If a recording starts with a flat segment (cable not yet connected) or a noise burst, the running std can stay off by several-fold until the next refresh, and NREM epochs in that period tend to be predicted as Wake. Setting
+
+```
+"standardization_method": "valid"
+```
+
+in the parameter json uses `code/valid_standardizer.py`, which leaves flat epochs and noise bursts out of the basis and refreshes it every epoch until 750 valid epochs have been seen. The default (`"original"`) keeps the current behaviour, and the trained weights are not changed. `python test_valid_standardizer.py` in `code/` runs a synthetic check.
+
 ## Reference
 
 Some results of experiments using this software are provided in our paper:
